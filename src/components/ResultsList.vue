@@ -61,7 +61,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useI18n } from 'vue-i18n';
+// import { useI18n } from 'vue-i18n';
 import ResultCard from './ResultCard.vue';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -96,7 +96,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 defineEmits<Emits>();
 
-const { t } = useI18n();
+// const { t } = useI18n();
 
 // Get suggestions based on search source language (not UI language)
 const suggestions = computed(() => {
