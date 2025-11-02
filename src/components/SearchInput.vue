@@ -1,8 +1,5 @@
 <template>
   <div class="w-full space-y-2">
-    <Label for="search-input" class="text-sm font-medium">
-      {{ label }}
-    </Label>
     <div class="flex gap-2">
       <Input
         id="search-input"
@@ -13,8 +10,8 @@
         @keyup.enter="handleSearch"
       />
       <Button @click="handleSearch" :disabled="!searchQuery.trim() || loading">
-        <span v-if="!loading">Search</span>
-        <span v-else>Searching...</span>
+        <span v-if="!loading">{{ $t('search.button') }}</span>
+        <span v-else>{{ $t('search.searching') }}</span>
       </Button>
     </div>
   </div>
@@ -24,7 +21,6 @@
 import { ref, watch } from 'vue';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
 
 interface Props {
   modelValue: string;
@@ -40,8 +36,8 @@ interface Emits {
 
 const props = withDefaults(defineProps<Props>(), {
   loading: false,
-  placeholder: 'Enter a term to search...',
-  label: 'Search term',
+  placeholder: '',
+  label: '',
 });
 
 const emit = defineEmits<Emits>();

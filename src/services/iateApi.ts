@@ -4,7 +4,7 @@ import { ACTIVE_DOMAINS } from '@/config/domains';
 /**
  * IATE API Service
  *
- * This service handles communication with the IATE2 (InterActive Terminology for Europe) API.
+ * This service handles communication with the IATE (InterActive Terminology for Europe) API.
  * IATE is the EU's multilingual terminology database.
  *
  * API Documentation: https://iate.europa.eu/
@@ -58,7 +58,7 @@ interface IATESearchResponse {
   meta: {
     href: string;
   };
-  items: IATEEntry[];
+  items?: IATEEntry[]; // Optional: may be undefined when size is 0
   offset: number;
   limit: number;
   size: number;
@@ -108,6 +108,7 @@ export interface SearchParams {
 }
 
 export interface TranslationResult {
+  id: number;
   sourceTerm: string;
   targetTerm: string;
   sourceLanguage: LanguageCode;
@@ -188,6 +189,7 @@ class IATEApiService {
       // Transform API response to our application format
       return this.transformResponse(response.data, sourceLanguage, targetLanguage);
     } catch (error) {
+      // For all errors, throw with appropriate message
       return this.handleError(error);
     }
   }
@@ -200,6 +202,11 @@ class IATEApiService {
     sourceLanguage: LanguageCode,
     targetLanguage: LanguageCode
   ): TranslationResult[] {
+    // Handle empty results: when size is 0, items may be undefined or empty array
+    if (data.size === 0 || !data.items || data.items.length === 0) {
+      return [];
+    }
+
     const results: TranslationResult[] = [];
 
     for (const entry of data.items) {
@@ -218,6 +225,7 @@ class IATEApiService {
       for (const sourceTerm of sourceEntry.term_entries) {
         for (const targetTerm of targetEntry.term_entries) {
           results.push({
+            id: entry.id,
             sourceTerm: sourceTerm.term_value,
             targetTerm: targetTerm.term_value,
             sourceLanguage,
@@ -247,8 +255,6 @@ class IATEApiService {
         const status = axiosError.response.status;
         if (status === 400) {
           throw new Error('Invalid search criteria. Please check your search term.');
-        } else if (status === 404) {
-          throw new Error('No results found for your search term.');
         } else if (status === 429) {
           throw new Error('Too many requests. Please try again later.');
         } else if (status === 500) {

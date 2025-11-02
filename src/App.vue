@@ -3,31 +3,33 @@
     <div class="container mx-auto px-4 py-8 max-w-4xl">
       <!-- Header -->
       <header class="mb-8">
-        <h1 class="text-3xl font-bold text-foreground mb-2">
-          IATE Biology Terminology
-        </h1>
-        <p class="text-muted-foreground">
-          Search for biology terms in Lithuanian and English from the EU's IATE terminology
-          database
-        </p>
+        <div class="flex items-start justify-between gap-4 mb-4">
+          <div class="flex-1">
+            <h1 class="text-3xl font-bold text-foreground mb-2">
+              {{ $t('app.title') }}
+            </h1>
+            <p class="text-muted-foreground">
+              {{ $t('app.description') }}
+            </p>
+          </div>
+          <LocaleSwitcher />
+        </div>
         <Badge variant="outline" class="mt-2">
-          Domains: {{ activeDomains }}
+          {{ $t('app.domains') }}: {{ activeDomains }}
         </Badge>
       </header>
 
       <!-- Main Content -->
       <main class="space-y-6">
         <!-- Language Toggle -->
-        <div class="flex justify-center">
-          <LanguageToggle v-model="sourceLanguage" />
-        </div>
+        <LanguageToggle v-model="sourceLanguage" />
 
         <!-- Search Input -->
         <SearchInput
           v-model="searchQuery"
           :loading="loading"
-          :placeholder="`Enter a ${sourceLanguage === 'lt' ? 'Lithuanian' : 'English'} term...`"
-          :label="`Search ${sourceLanguage === 'lt' ? 'Lithuanian' : 'English'} term`"
+          :placeholder="sourceLanguage === 'lt' ? $t('search.placeholderLT') : $t('search.placeholderEN')"
+          :label="$t('search.label')"
           @search="handleSearch"
         />
 
@@ -36,28 +38,43 @@
           :results="results"
           :loading="loading"
           :error="error"
-          :empty-message="
-            searchQuery
-              ? 'No translations found for this term.'
-              : 'Enter a term above to search for translations.'
-          "
+          :has-searched="hasSearched"
+          :source-language="sourceLanguage"
+          :search-query="searchQuery"
+          @suggestion-click="handleSuggestionClick"
         />
       </main>
 
       <!-- Footer -->
-      <footer class="mt-12 pt-6 border-t border-border text-center text-sm text-muted-foreground">
-        <p>
-          Data from
-          <a
-            href="https://iate.europa.eu"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="underline hover:text-foreground transition-colors"
-          >
-            IATE (InterActive Terminology for Europe)
-          </a>
-        </p>
-        <p class="mt-1">EU's multilingual terminology database</p>
+      <footer class="mt-12 pt-6 border-t border-border text-center text-sm text-muted-foreground space-y-4">
+        <!-- Data Source -->
+        <div>
+          <p>
+            {{ $t('footer.dataFrom') }}
+            <a
+              href="https://iate.europa.eu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline hover:text-foreground transition-colors"
+            >
+              {{ $t('footer.iate') }}
+            </a>
+          </p>
+          <p class="mt-1">{{ $t('footer.iateDescription') }}</p>
+        </div>
+
+        <!-- Author & Purpose -->
+        <div class="flex flex-col md:flex-row gap-4 justify-center items-center text-xs">
+          <div class="flex items-center gap-2">
+            <span class="font-medium">{{ $t('footer.author') }}:</span>
+            <span>{{ $t('footer.authorName') }}</span>
+          </div>
+          <span class="hidden md:inline">•</span>
+          <div class="flex items-center gap-2">
+            <span class="font-medium">{{ $t('footer.purpose') }}:</span>
+            <span>{{ $t('footer.purposeText') }}</span>
+          </div>
+        </div>
       </footer>
     </div>
   </div>
@@ -65,12 +82,17 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import LanguageToggle from './components/LanguageToggle.vue';
 import SearchInput from './components/SearchInput.vue';
 import ResultsList from './components/ResultsList.vue';
+import LocaleSwitcher from './components/LocaleSwitcher.vue';
 import { Badge } from './components/ui/badge';
 import { iateApi, type LanguageCode, type TranslationResult } from './services/iateApi';
-import { getActiveDomainNames } from './config/domains';
+import { getActiveDomainNamesLocalized } from './config/domains';
+
+// i18n
+const { locale } = useI18n();
 
 // State
 const sourceLanguage = ref<LanguageCode>('lt');
@@ -78,12 +100,13 @@ const searchQuery = ref('');
 const results = ref<TranslationResult[]>([]);
 const loading = ref(false);
 const error = ref<string | null>(null);
+const hasSearched = ref(false);
 
 // Computed
 const targetLanguage = computed<LanguageCode>(() =>
   sourceLanguage.value === 'lt' ? 'en' : 'lt'
 );
-const activeDomains = computed(() => getActiveDomainNames());
+const activeDomains = computed(() => getActiveDomainNamesLocalized(locale.value as 'en' | 'lt'));
 
 // Methods
 const handleSearch = async () => {
@@ -92,6 +115,7 @@ const handleSearch = async () => {
   loading.value = true;
   error.value = null;
   results.value = [];
+  hasSearched.value = true;
 
   try {
     const searchResults = await iateApi.searchTranslations({
@@ -107,5 +131,10 @@ const handleSearch = async () => {
   } finally {
     loading.value = false;
   }
+};
+
+const handleSuggestionClick = (suggestion: string) => {
+  searchQuery.value = suggestion;
+  handleSearch();
 };
 </script>

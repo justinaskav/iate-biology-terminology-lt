@@ -1,0 +1,48 @@
+{
+  "app": {
+    "title": "IATE Biologijos Terminologija",
+    "description": "Ieškokite biologijos terminų lietuvių ir anglų kalbomis iš ES IATE terminologijos duomenų bazės",
+    "purpose": "Gyvybės mokslų centro bendruomenei supaprastinta žodyno versija",
+    "domains": "Sritys"
+  },
+  "search": {
+    "label": "Ieškoti termino",
+    "placeholder": "Įveskite terminą...",
+    "placeholderLT": "Įveskite lietuvišką terminą...",
+    "placeholderEN": "Įveskite anglišką terminą...",
+    "button": "Ieškoti",
+    "searching": "Ieškoma...",
+    "direction": {
+      "ltToEn": "Lietuvių → Anglų",
+      "enToLt": "Anglų → Lietuvių"
+    }
+  },
+  "results": {
+    "empty": "Rezultatų nerasta. Pabandykite ieškoti kito termino.",
+    "emptyInitial": "Įveskite terminą aukščiau, kad pradėtumėte paiešką.",
+    "suggestedSearches": "Pabandykite ieškoti:",
+    "searchedFor": "Ieškote:",
+    "viewOnIATE": "Žiūrėti IATE",
+    "error": "Klaida",
+    "sourceTerm": "Šaltinio terminas",
+    "targetTerm": "Vertimas",
+    "definition": "Apibrėžimas:",
+    "domains": "sritis | sritys",
+    "noDefinition": "Apibrėžimas nepateiktas",
+    "suggestions": ["sėjimas", "metilinimas", "trūkis"]
+  },
+  "footer": {
+    "dataFrom": "Duomenys iš",
+    "iate": "IATE (Interaktyvi Europos Terminologija)",
+    "iateDescription": "ES daugiakalbė terminologijos duomenų bazė",
+    "author": "Autorius",
+    "authorName": "Justinas Kavoliūnas",
+    "purpose": "Tikslas",
+    "purposeText": "Gyvybės mokslų centro bendruomenei supaprastinta žodyno versija"
+  },
+  "language": {
+    "lt": "Lietuvių",
+    "en": "English",
+    "switchTo": "Perjungti į {lang}"
+  }
+}

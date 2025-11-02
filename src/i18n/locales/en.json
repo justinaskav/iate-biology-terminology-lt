@@ -1,0 +1,48 @@
+{
+  "app": {
+    "title": "IATE Biology Terminology",
+    "description": "Search for biology terms in Lithuanian and English from the EU's IATE terminology database",
+    "purpose": "Simplified terminology dictionary for the Life Sciences Center community",
+    "domains": "Domains"
+  },
+  "search": {
+    "label": "Search term",
+    "placeholder": "Enter a term...",
+    "placeholderLT": "Enter a Lithuanian term...",
+    "placeholderEN": "Enter an English term...",
+    "button": "Search",
+    "searching": "Searching...",
+    "direction": {
+      "ltToEn": "Lithuanian → English",
+      "enToLt": "English → Lithuanian"
+    }
+  },
+  "results": {
+    "empty": "No results found. Try searching for another term.",
+    "emptyInitial": "Enter a term above to start searching.",
+    "suggestedSearches": "Try searching for:",
+    "searchedFor": "Searched for:",
+    "viewOnIATE": "View on IATE",
+    "error": "Error",
+    "sourceTerm": "Source term",
+    "targetTerm": "Translation",
+    "definition": "Definition:",
+    "domains": "domain | domains",
+    "noDefinition": "No definition provided",
+    "suggestions": ["plating", "methylation", "break"]
+  },
+  "footer": {
+    "dataFrom": "Data from",
+    "iate": "IATE (InterActive Terminology for Europe)",
+    "iateDescription": "EU's multilingual terminology database",
+    "author": "Author",
+    "authorName": "Justinas Kavoliūnas",
+    "purpose": "Purpose",
+    "purposeText": "Simplified terminology dictionary for the Life Sciences Center community"
+  },
+  "language": {
+    "lt": "Lietuvių",
+    "en": "English",
+    "switchTo": "Switch to {lang}"
+  }
+}
